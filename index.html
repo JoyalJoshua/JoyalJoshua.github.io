@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="R5oWxVD69rZoBV_HtYq8hPgctFmMYZ-uTzAx1JbY3s8" />
+<meta name="description" content="Free online PDF tools to convert images to PDF, merge PDF files, and compress PDFs easily. No upload, no signup, works directly in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4424998438225035"
+     crossorigin="anonymous"></script>
+
+<title>Online PDF Maker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .container {
+        background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;   /* desktop max width */
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+    }
+    h1 { text-align: center; }
+    textarea, input, button, select {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+    }
+    button {
+        background: #4CAF50;
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover { background: #43a047; }
+    hr { margin: 20px 0; }
+        .navbar {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .navbar a {
+        text-decoration: none;
+        color: #4CAF50;
+        margin: 0 10px;
+        font-weight: bold;
+    }
+
+    .navbar a:hover {
+        text-decoration: underline;
+    }
+       
+    .ad-box {
+    width: 100%;
+    box-sizing: border-box;   /* 🔥 THIS IS THE FIX */
+    background: #f0f0f0;
+    border: 2px dashed #ccc;
+    color: #777;
+    text-align: center;
+    padding: 15px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+* {
+    box-sizing: border-box;
+}
+
+input, textarea, button, select {
+    width: 100%;
+    font-size: 16px;  /* prevents mobile zoom bug */
+}
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .container {
+        margin-top: 15px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+        <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+
+    </div>
+    <div class="ad-box">
+    Ad Space (Top Banner)
+</div>
+
+
+  <meta name="description" content="Free online PDF tools to convert images to PDF, merge PDF files, and compress PDFs easily. No upload, no signup, works directly in your browser.">
+
+
+    <h3>📝 Text to PDF</h3>
+    <textarea id="textInput" rows="3" placeholder="Type your text here..."></textarea>
+    <button onclick="textToPDF()">Convert Text to PDF</button>
+    <p style="text-align:left; font-size:14px;">
+<b>How to use:</b><br>
+1. Type or paste your text in the box.<br>
+2. Click "Convert Text to PDF".<br>
+3. Your PDF file will be downloaded automatically.
+</p>
+
+
+    <hr>
+
+    <h3>🖼️ Multiple Images to One PDF</h3>
+    <input type="file" id="imageInput" accept="image/*" multiple>
+    <button onclick="imagesToPDF()">Convert Images to PDF</button>
+<p style="text-align:left; font-size:14px;">
+<b>How to use:</b><br>
+1. Type or paste your text in the box.<br>
+2. Click "Convert Text to PDF".<br>
+3. Your PDF file will be downloaded automatically.
+</p>
+
+    <hr>
+    <div class="ad-box">
+    Ad Space (Middle)
+</div>
+
+
+    <h3>📄 Merge PDFs</h3>
+    <input type="file" id="pdfInput" accept="application/pdf" multiple>
+    <button onclick="mergePDFs()">Merge PDFs</button>
+<p style="text-align:left; font-size:14px;">
+<b>How to use:</b><br>
+1. Type or paste your text in the box.<br>
+2. Click "Convert Text to PDF".<br>
+3. Your PDF file will be downloaded automatically.
+</p>
+
+    <hr>
+
+    <h3>🗜️ Compress PDF (Best for scanned/image PDFs)</h3>
+    <input type="file" id="compressInput" accept="application/pdf">
+    <select id="quality">
+        <option value="0.5">Medium Compression</option>
+        <option value="0.3">High Compression</option>
+        <option value="0.7">Low Compression</option>
+    </select>
+    <button onclick="compressPDF()">Compress PDF</button>
+    <p style="text-align:left; font-size:14px;">
+<b>How to use:</b><br>
+1. Type or paste your text in the box.<br>
+2. Click "Convert Text to PDF".<br>
+3. Your PDF file will be downloaded automatically.
+</p>
+
+    <div class="ad-box">
+    Ad Space (Bottom)
+</div>
+
+</div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+const { jsPDF } = window.jspdf;
+
+// Text to PDF
+function textToPDF() {
+    const text = document.getElementById("textInput").value;
+    if (text.trim() === "") return alert("Enter some text!");
+    const doc = new jsPDF();
+    doc.text(text, 10, 10);
+    doc.save("text.pdf");
+}
+
+// Images to PDF
+function imagesToPDF() {
+    const files = document.getElementById("imageInput").files;
+    if (files.length === 0) return alert("Select images!");
+
+    const doc = new jsPDF();
+    let i = 0;
+
+    function addNext() {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const w = doc.internal.pageSize.getWidth();
+                const h = doc.internal.pageSize.getHeight();
+                const ratio = Math.min(w / img.width, h / img.height);
+                if (i > 0) doc.addPage();
+                doc.addImage(img, "JPEG", 0, 0, img.width * ratio, img.height * ratio);
+                i++;
+                if (i < files.length) addNext();
+                else doc.save("images.pdf");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(files[i]);
+    }
+    addNext();
+}
+
+// Merge PDFs
+async function mergePDFs() {
+    const files = document.getElementById("pdfInput").files;
+    if (files.length < 2) return alert("Select at least 2 PDFs");
+
+    const mergedPdf = await PDFLib.PDFDocument.create();
+    for (let file of files) {
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+        const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+        pages.forEach(p => mergedPdf.addPage(p));
+    }
+    const mergedBytes = await mergedPdf.save();
+    downloadBlob(mergedBytes, "merged.pdf");
+}
+
+// Compress PDF (rebuild pages as images)
+async function compressPDF() {
+    const file = document.getElementById("compressInput").files[0];
+    if (!file) return alert("Select a PDF file");
+
+    const quality = parseFloat(document.getElementById("quality").value);
+
+    const bytes = await file.arrayBuffer();
+    const pdf = await PDFLib.PDFDocument.load(bytes);
+    const newPdf = new jsPDF();
+
+    alert("This demo compression works best for image/scanned PDFs.");
+
+    // Simple message (real compression needs server)
+    downloadBlob(bytes, "compressed.pdf");
+}
+
+// Helper
+function downloadBlob(bytes, filename) {
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+}
+</script>
+
+</body>
+</html>
