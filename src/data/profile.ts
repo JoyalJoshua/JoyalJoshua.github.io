@@ -48,7 +48,7 @@ export const profile: ProfileConfig = {
   email: 'joyaljoshuajj25@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/joyal-joshua-1056aa37a/',
   githubUsername: 'JoyalJoshua',
-  githubUrl: null,
+  githubUrl: 'https://github.com/JoyalJoshua',
   contactFormEndpoint: null,
   aboutParagraphs: [
     "I'm Joyal Joshua, a Computer Science Engineering student from Chennai, India. I'm interested in software development, artificial intelligence, machine learning, and modern web technologies.",
